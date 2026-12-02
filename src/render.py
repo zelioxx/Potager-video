@@ -322,6 +322,12 @@ chauffage choc feuilles fenêtre lumineuse radiateur surtout rempote attends tro
         af="alimiter=limit=0.995:attack=1:release=50:level=false",      # volume de la voix gardé tel qu'envoyé
         highlight="""sapin aiguilles Noël mauvais endroit bouquet fleurs d'eau radiateur cheminée dessèche vitesse
 poignées recoupe pied cm réserve chaque jour surtout loin chaleur abonne-toi astuces"""),
+    "cactus": dict(
+        scenes="scenes_cactus", dur=32.1, voice=os.path.join(AUD, "cactus", "voix.wav"),
+        words=os.path.join(AUD, "cactus", "voix_mots.json"), out="cactus.mp4",
+        af="alimiter=limit=0.995:attack=1:release=50:level=false",      # volume de la voix gardé tel qu'envoyé
+        highlight="""cactus mou hiver l'arroses été pause pousse boit continues l'eau terre pourrit base novembre mars
+arrête l'arrosage gorgée mois molle coupe saine sécher replante-la terreau spécial repart abonne-toi astuces"""),
 }
 PROJECT = next((a for a in sys.argv[1:] if a in PROJECTS), "ail")
 CFG = PROJECTS[PROJECT]
