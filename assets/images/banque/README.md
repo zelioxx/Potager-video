@@ -150,3 +150,6 @@ Originaux dans `assets/images/source_utilisateur/`, versions détourées (fond t
 | `calendrier_fr.png` | Calendrier mural « AVRIL » traduit en français (LUN…DIM), grille des cases ≈ (0,08 ; 0,32) → (0,92 ; 0,84) |
 | `sapin_1…4` | Sapin : emballé dans son filet, dans son pied (vert), desséché, décoré (même échelle ; pied détecté en bas de la silhouette) |
 | `pied_sapin` / `scie` / `rondelle_bois` / `carafe_eau` | Pied de sapin à réserve d'eau ; scie égoïne ; rondelle de bois ; carafe d'eau |
+| `cactus_sain` / `cactus_pourri` / `cactus_bouture` / `cactus_replante` | Cactus colonnaire en pot terre cuite : sain, pourri à la base, partie saine coupée (couchée), replanté (même échelle) |
+| `cactus_coupe_sain` / `cactus_coupe_pourri` | Pot en coupe : racines saines dans un substrat drainant ; base pourrie, terre noire et eau qui stagne au fond |
+| `terreau_cactus` / `couteau_office` | Tas de terreau spécial cactus (pouzzolane, perlite) ; couteau d'office manche bois |

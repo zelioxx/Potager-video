@@ -51,7 +51,7 @@ SAIN, POURRI, BOUTURE, REPLANTE = (B + "cactus_sain", B + "cactus_pourri", B + "
 COUPE, COUPE_P, TERREAU, COUTEAU, CAN = (B + "cactus_coupe_sain", B + "cactus_coupe_pourri", B + "terreau_cactus",
                                          B + "couteau_office", B + "arrosoir_inox")
 POT = (560, 1520)               # bas du pot sur le rebord (décor plein écran)
-CAC_H = 520                     # hauteur du cactus en pot (zoom 1)
+CAC_H = 600                     # hauteur du cactus en pot (zoom 1)
 MONTHS = ["SEPT", "OCT", "NOV", "DÉC", "JANV", "FÉV", "MARS", "AVR", "MAI"]
 
 
@@ -108,13 +108,11 @@ def pour(c, t, t0, t1, mouth, s=1.0, small=False):
         return
     cin = ease_out(clamp((t - t0) / 0.35))
     cout = ease_in(clamp((t - t1) / 0.3))
-    tilt = (14 if small else 30) * ease_io(clamp((t - t0 - 0.3) / 0.25)) * (1 - cout)
-    bx = lerp(W + 300, mouth[0] + 330 * s, cin) + 600 * cout
-    by = mouth[1] - 140 * s
-    sp(c, CAN, bx, by, 300 * s, 0.03, 0.28, rot=tilt, flip=False)
+    tilt = (16 if small else 30) * ease_io(clamp((t - t0 - 0.3) / 0.25)) * (1 - cout)
+    tip = (lerp(W + 120, mouth[0] + 40 * s, cin) + 600 * cout, mouth[1] - 230 * s)
+    sp(c, CAN, tip[0], tip[1], 190 * s, 0.0, 0.016, rot=-tilt)      # le bec en (tip), on incline vers le bas
     if tilt > (8 if small else 20) and t < t1:
         d = ImageDraw.Draw(c)
-        tip = (bx - 6 * s, by + 10 * s)
         if small:      # quelques gouttes seulement
             for i in range(3):
                 ph = ((t - t0) * 2.2 + i / 3) % 1
@@ -183,7 +181,7 @@ def sill(t, cam, draw):
 def s_open(t):
     cam = sill_cam(lerp(1.15, 1.32, ease_io(clamp(t / 3.9))))
     w, x, y = sill(t, cam, lambda c, x, y, h: cactus_swap(c, SAIN, POURRI, (t - 1.15) / 0.9, x, y, h))
-    pour(w, t, 2.3, 3.7, (x, y - CAC_H * cam.z * 0.33), 0.95 * cam.z)
+    pour(w, t, 2.3, 3.7, (x + 55 * cam.z, y - CAC_H * cam.z * 0.27), 0.95 * cam.z)
     u = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     w.alpha_composite(shade())
     keyword(u, "TON CACTUS DEVIENT MOU ?", t, 0.1, 2.3, color=WHITE, size=105)
@@ -288,7 +286,7 @@ def s_rot(t):
     soft_shadow(lay, SEC_X, SEC_Y, SEC_W * 0.75, 70)
     section(lay, COUPE if k == 0 else COUPE_P, s * sc)
     w.alpha_composite(lay)
-    pour(w, t, 10.4, 11.6, (SEC_X + 40, SEC_Y - 470), 1.0)
+    pour(w, t, 10.4, 11.6, (SEC_X + 170, SEC_Y - 430), 1.0)
     u = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     if t > 12.6:     # l'eau qui stagne au fond : reflets qui bougent
         d = ImageDraw.Draw(w)
@@ -297,7 +295,7 @@ def s_rot(t):
             xx = SEC_X - 210 + ((t * 80 + i * 90) % 420)
             d.line([(xx - 26, yy), (xx + 26, yy)], fill=(200, 225, 240, 170), width=3)
         tag(u, "L'EAU STAGNE", 820, SEC_Y - 70, t, 12.65, None, rot=4, size=50)
-    loupe(u, COUPE_P, 790, 760, 170, (0.5, 0.42), 2.3, clamp((t - 13.6) / 0.35))
+    loupe(u, COUPE_P, 820, 820, 175, (0.5, 0.57), 2.2, clamp((t - 13.6) / 0.35))
     w = whip(w, (t - 9.9) / 0.3)
     keyword(u, "L'EAU RESTE DANS LA TERRE", t, 11.7, 13.5, color=BLUE, size=95)
     keyword(u, "IL POURRIT PAR LA BASE !", t, 13.55, None, color=RED, size=100)
@@ -318,16 +316,16 @@ def s_stop(t):
     cam = sill_cam(lerp(1.2, 1.28, clamp((t - 14.95) / 5.3)))
     w, x, y = sill(t, cam, lambda c, x, y, h: cactus(c, SAIN, x, y, h))
     if 16.3 < t < 17.9:       # l'arrosoir arrive… et on l'arrête (barré)
-        bx = lerp(W + 200, x + 320 * cam.z, ease_out(clamp((t - 16.3) / 0.35)))
-        sp(w, CAN, bx, y - 420 * cam.z, 280 * cam.z, 0.03, 0.28)
-    pour(w, t, 18.5, 19.9, (x, y - CAC_H * cam.z * 0.33), 0.95 * cam.z, small=True)
+        bx = lerp(W + 200, x + 60 * cam.z, ease_out(clamp((t - 16.3) / 0.35)))
+        sp(w, CAN, bx, y - 380 * cam.z, 180 * cam.z, 0.0, 0.016)
+    pour(w, t, 18.5, 19.9, (x + 55 * cam.z, y - CAC_H * cam.z * 0.27), 0.95 * cam.z, small=True)
     w = whip(w, (t - 14.95) / 0.3)
     u = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     w.alpha_composite(shade())
     n = int(clamp((t - 15.4) / 0.6) * 4)
     months(u, t, 15.3, -1, (2, 2 + n))
     if 16.4 < t < 17.9:
-        put(u, icon("nosign", 260), x + 330 * cam.z + 120, y - 420 * cam.z, ease_out_back(clamp((t - 16.45) / 0.3), 1.6))
+        put(u, icon("nosign", 260), x + 260 * cam.z, y - 330 * cam.z, ease_out_back(clamp((t - 16.45) / 0.3), 1.6))
     if t > 18.5:
         tag(u, "1 GORGÉE PAR MOIS", 540, 760, t, 18.55, None, rot=-3, size=60)
     keyword(u, "DE NOVEMBRE À MARS", t, 15.0, 16.35, color=YEL, size=110)
@@ -375,7 +373,7 @@ def s_rescue(t):
             s = ease_out_back(clamp((t - 24.6) / 0.4), 1.4)
             soft_shadow(lay, CX, CY, 520, 70)
             sp(lay, TERREAU, CX, CY, 360 * s, 0.5, 0.9)
-            tag(u, "SPÉCIAL CACTUS", 540, CY + 70, t, 25.0, 26.0, rot=-3, size=56)
+            tag(u, "SPÉCIAL CACTUS", 540, CY - 360, t, 25.0, 26.0, rot=-3, size=56)
         else:
             soft_shadow(lay, CX, CY, 330, 80)
             q = ease_out(clamp((t - 26.0) / 0.35))
