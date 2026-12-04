@@ -328,6 +328,13 @@ poignées recoupe pied cm réserve chaque jour surtout loin chaleur abonne-toi a
         af="alimiter=limit=0.995:attack=1:release=50:level=false",      # volume de la voix gardé tel qu'envoyé
         highlight="""cactus mou hiver l'arroses été pause pousse boit continues l'eau terre pourrit base novembre mars
 arrête l'arrosage gorgée mois molle coupe saine sécher replante-la terreau spécial repart abonne-toi astuces"""),
+    "outils": dict(
+        scenes="scenes_outils", dur=29.0, voice=os.path.join(AUD, "outils", "voix.wav"),
+        words=os.path.join(AUD, "outils", "voix_mots.json"), out="outils.mp4",
+        af="alimiter=limit=0.995:attack=1:release=50:level=false",      # voix montée à -12,6 LUFS (demande)
+        highlight="""outils rouillent l'hiver ranges mal terre collée l'humidité métal rouille semaines nettoie-les
+sèche-les chiffon d'huile lames l'astuce anciens seau sable plantes propres surtout suspendus jamais terre abonne-toi
+astuces"""),
 }
 PROJECT = next((a for a in sys.argv[1:] if a in PROJECTS), "ail")
 CFG = PROJECTS[PROJECT]
