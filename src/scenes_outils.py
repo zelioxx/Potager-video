@@ -53,8 +53,8 @@ SEAU, SEAU_OUTILS, PATERE, PATERE_OUTILS = B + "seau_sable", B + "seau_outils", 
 HUILE, CHIFFON, BROSSE = B + "huile_lin", B + "chiffon", B + "brosse_metal"
 
 SPADE = (500, 1665)             # pied de la pelle posée contre le mur (décor plein écran)
-PATERE_AT = (640, 700)          # centre de la patère sur la partie en pierre
-GROUND_TOOLS = (230, 1450)      # les outils de la photo posés par terre
+PATERE_AT = (700, 520)          # centre de la patère sur la partie en pierre
+GROUND_TOOLS = (210, 1380)      # les outils de la photo posés par terre
 
 
 def obj(c, name, x, y, h, ax=0.5, ay=1.0, rot=0.0, s=1.0, alpha=1.0):
@@ -163,7 +163,7 @@ def s_damp(t):
         a = clamp((t - 4.75) / 0.35)
         put(u, loupe_img(nm, 1050, (0.5, 0.78), 2.4, 170), 820, 760, ease_out_back(a, 1.3))
     if t > 9.0:
-        tag(u, "QUELQUES SEMAINES", 300, 1560, t, 9.05, None, rot=-4, size=54)
+        tag(u, "QUELQUES SEMAINES", 760, 1180, t, 9.05, None, rot=4, size=54)
     w = whip(w, (t - 3.15) / 0.3)
     keyword(u, "DE LA TERRE COLLÉE…", t, 4.75, 6.35, color=WHITE, size=110)
     keyword(u, "ELLE GARDE L'HUMIDITÉ", t, 6.4, 8.0, color=BLUE, size=105)
@@ -262,7 +262,7 @@ def s_bucket(t):
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     soft_shadow(lay, BUCKET[0], BUCKET[1], 460, 80)
     if t < 19.15:
-        s = ease_out_back(clamp((t - 16.75) / 0.4), 1.3)
+        s = ease_out_back(clamp((t - 15.55) / 0.4), 1.3)
         obj(lay, SEAU, BUCKET[0], BUCKET[1], 560, s=s)
     else:
         obj_swap(lay, SEAU, SEAU_OUTILS, (t - 19.15) / 0.6, BUCKET[0], BUCKET[1], 620)
@@ -308,7 +308,7 @@ def month_card(m, size=230):
 
 
 cue(15.43, "whoosh", 0.08)
-cue(16.8, "thud", 0.14)
+cue(15.6, "thud", 0.14)
 cue(17.65, "pour", 0.16)
 cue(19.2, "crunch", 0.16)
 cue(19.45, "toc", 0.12)
@@ -323,8 +323,7 @@ def s_hang(t):
     def draw(lay):
         s = ease_out_back(clamp((t - 22.5) / 0.4), 1.3)
         x, y = cam.p(*PATERE_AT)
-        soft_shadow(lay, x, y + 470 * cam.z, 600 * cam.z, 40)
-        obj(lay, PATERE_OUTILS, x, y, 760 * cam.z, 0.5, 0.0, s=s)
+        obj(lay, PATERE_OUTILS, x, y, 560 * cam.z, 0.5, 0.0, s=s)
     w = wall(cam, t, draw, 0.25)
     w = whip(w, (t - 22.0) / 0.3)
     u = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -332,7 +331,7 @@ def s_hang(t):
     steps(u, t, 4)
     if t > 23.0:
         x, y = cam.p(*PATERE_AT)
-        put(u, icon("check", 140), x + 360 * cam.z, y - 40, ease_out_back(clamp((t - 23.05) / 0.3), 1.6))
+        put(u, icon("check", 140), x + 330 * cam.z, y + 260 * cam.z, ease_out_back(clamp((t - 23.05) / 0.3), 1.6))
     if t > 24.1:
         x, y = cam.p(*GROUND_TOOLS)
         put(u, icon("cross", 190), x, y, ease_out_back(clamp((t - 24.15) / 0.3), 1.7))
@@ -353,7 +352,7 @@ def s_end(t):
 
     def draw(lay):
         x, y = cam.p(*PATERE_AT)
-        obj(lay, PATERE_OUTILS, x, y, 760 * cam.z, 0.5, 0.0)
+        obj(lay, PATERE_OUTILS, x, y, 560 * cam.z, 0.5, 0.0)
     w = wall(cam, t, draw, 0.2)
     u = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     w.alpha_composite(shade())

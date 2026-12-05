@@ -153,3 +153,8 @@ Originaux dans `assets/images/source_utilisateur/`, versions détourées (fond t
 | `cactus_sain` / `cactus_pourri` / `cactus_bouture` / `cactus_replante` | Cactus colonnaire en pot terre cuite : sain, pourri à la base, partie saine coupée (couchée), replanté (même échelle) |
 | `cactus_coupe_sain` / `cactus_coupe_pourri` | Pot en coupe : racines saines dans un substrat drainant ; base pourrie, terre noire et eau qui stagne au fond |
 | `terreau_cactus` / `couteau_office` | Tas de terreau spécial cactus (pouzzolane, perlite) ; couteau d'office manche bois |
+| `pelle_propre` / `pelle_terreuse` / `pelle_rouillee` | Bêche : propre, couverte de terre, rouillée (même cadre) |
+| `secateur_propre` / `secateur_rouille` / `secateur_terreux` | Sécateur manche bois : propre, rouillé, couvert de terre |
+| `seau_sable` / `seau_outils` | Seau zinc rempli de sable ; le même avec des outils plantés dedans |
+| `patere_vide` / `patere_outils` | Patère en bois à 4 crochets : vide ; avec bêche, râteau, fourche, sécateur suspendus |
+| `huile_lin` / `chiffon` / `brosse_metal` | Bouteille « HUILE DE LIN » (étiquette traduite), chiffon taché d'huile, brosse métallique |
